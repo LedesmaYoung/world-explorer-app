@@ -78,8 +78,12 @@ function loadGlobalData() {
     const data = localStorage.getItem(STORAGE_KEY);
     if (data) {
       const parsed = JSON.parse(data);
-      // 合并默认值，确保所有字段都存在
-      return { ...defaultGlobalData, ...parsed };
+      // 展开透传保留未知字段（E-05）；数组字段归一，避免 null 让 .find()/.push() 抛异常
+      const merged = { ...defaultGlobalData, ...parsed };
+      for (const key of ['travelers', 'tapGameLeaderboard', 'puzzleGameLeaderboard', 'garbageGameLeaderboard']) {
+        if (!Array.isArray(merged[key])) merged[key] = [...defaultGlobalData[key]];
+      }
+      return merged;
     }
     return { ...defaultGlobalData };
   } catch (e) {
