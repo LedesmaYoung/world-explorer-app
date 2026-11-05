@@ -27,14 +27,18 @@
     "url": "https://github.com/LedesmaYoung/world-explorer-app/issues"
   },
   "homepage": "https://github.com/LedesmaYoung/world-explorer-app#readme",
+  "engines": {
+    "node": ">=20",
+    "npm": ">=10"
+  },
   "dependencies": {
-    "@capacitor/cli": "^8.3.0",
-    "@capacitor/core": "^8.3.0",
-    "@capacitor/ios": "^8.3.0",
-    "jszip": "^3.10.1",
-    "xmldom": "^0.6.0"
+    "@capacitor/core": "^8.5.1",
+    "@capacitor/ios": "^8.5.1"
   },
   "devDependencies": {
-    "@capacitor/assets": "^3.0.5"
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^8.5.1",
+    "jszip": "^3.10.1",
+    "xmldom": "^0.6.0"
   }
 }
