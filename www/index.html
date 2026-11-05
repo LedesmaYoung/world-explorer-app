@@ -6,9 +6,6 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="theme-color" content="#FFF9E6">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
   <title>小小环球旅行家</title>
   <!-- <link rel="manifest" href="manifest.json"> -->
   <link rel="stylesheet" href="css/style.css?v=2026032423">
@@ -763,8 +760,15 @@
   <script src="js/game-coloring.js"></script>
   <script src="js/game-link.js"></script>
   
-  <!-- 第三方库 -->
-  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <!-- 第三方库（本地化 + SRI + 同文件回退） -->
+  <script src="vendor/jszip.min.js"
+          integrity="sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG"
+          crossorigin="anonymous"></script>
+  <script>
+    if (!window.JSZip) {
+      document.write('<script src="vendor/jszip.fallback.js"><\/script>');
+    }
+  </script>
   
   <!-- 脚本 -->
   <script src="js/storage.js"></script>
