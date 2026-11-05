@@ -11,5 +11,5 @@ echo ""
 # 杀死可能占用50895端口的进程
 lsof -i :50895 > /dev/null 2>&1 && kill $(lsof -t -i :50895) 2>/dev/null
 
-# 启动HTTP服务器
-python3 -m http.server 50895
+# 启动HTTP服务器（www/ 为唯一权威源）
+python3 -m http.server 50895 --directory www
