@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!--
+    ============================================================
+    ExportOptions.plist.example —— 仅占位模板，禁止直接用于签名
+    ------------------------------------------------------------
+    本文件仅作格式示例入库；真实的 ExportOptions.plist 不入库。
+    Team ID / 签名证书 / provisioning profile 由 CI secret 注入，
+    不硬编码、不提交到仓库。
+
+    Q5 决策：签名信息由 CI secret + ExportOptions.plist 注入。
+    截至 2026-11-05，实际 Apple Team ID / 证书 / profile 未提供，
+    因此 R8 降级为「可构建未签名」，P0-#4 书面标注未完成。
+
+    CI 使用方式（示意）：
+      1. 从 secret 读取 TEAM_ID / SIGNING_CERTIFICATE /
+         PROVISIONING_PROFILE 三个值；
+      2. 将本模板中的 __...__ 占位符渲染为实际值，输出为
+         本地 ExportOptions.plist（该产物不得入库）；
+      3. xcodebuild -exportArchive \
+           -archivePath <path>.xcarchive \
+           -exportOptionsPlist ExportOptions.plist \
+           -exportPath <output>
+    ============================================================
+  -->
+  <key>method</key>
+  <string>app-store</string>
+  <key>teamID</key>
+  <string>__TEAM_ID_FROM_CI_SECRET__</string>
+  <key>signingCertificate</key>
+  <string>__SIGNING_CERTIFICATE_FROM_CI_SECRET__</string>
+  <key>provisioningProfiles</key>
+  <dict>
+    <key>com.worldexplorer.app</key>
+    <string>__PROVISIONING_PROFILE_FROM_CI_SECRET__</string>
+  </dict>
+  <key>signingStyle</key>
+  <string>manual</string>
+  <key>stripSwiftSymbols</key>
+  <true/>
+</dict>
+</plist>

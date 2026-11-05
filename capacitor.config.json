@@ -2,9 +2,6 @@
   "appId": "com.worldexplorer.app",
   "appName": "小小环球旅行家",
   "webDir": "www",
-  "server": {
-    "androidScheme": "https"
-  },
   "ios": {
     "contentInset": "automatic",
     "preferredContentMode": "mobile",
